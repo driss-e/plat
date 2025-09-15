@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Fawzi Sayed</title>
+  <meta name="description" content="Minimal portfolio template" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fbf6d0; 
+      --accent:#0b1647; /* deep navy */
+      --muted:#f6eca4;
+      --soft:#efe8b0;
+      --radius:14px;
+      --container:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+
+    /* page layout */
+    .wrap{max-width:var(--container);margin:0 auto;padding:40px 24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{font-weight:700}
+    nav{display:flex;gap:18px}
+    nav a{color:var(--accent);text-decoration:none;font-size:14px}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:40px 0}
+    .intro small{display:block;color:var(--accent);opacity:0.9;margin-bottom:12px}
+    .title{font-weight:900;font-size:72px;letter-spacing:-2px;margin:0 0 12px}
+    .sub{font-weight:600;color:var(--accent);opacity:0.95;margin-bottom:18px}
+    .cta{display:inline-block;padding:10px 18px;border-radius:8px;background:linear-gradient(180deg,var(--muted),#fff);border:1px solid rgba(0,0,0,0.06);box-shadow:0 6px 0 rgba(11,22,71,0.07)}
+
+    .portrait{display:flex;justify-content:center;align-items:center}
+    .avatar{
+      width:300px;height:300px;border-radius:50%;overflow:hidden;position:relative;border:8px solid rgba(11,22,71,0.06);box-shadow:0 10px 30px rgba(11,22,71,0.06) inset; 
+      display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(0,0,0,0.03),transparent);
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* large section headings like "about." */
+    .section{
+      margin:80px 0;
+    }
+    .section .big{font-weight:900;font-size:72px;color:rgba(11,22,71,0.08);margin:0 0 20px}
+    .card{background:transparent;padding:6px 0}
+
+    /* timeline */
+    .timeline{max-width:800px;margin-top:30px}
+    .item{display:flex;gap:18px;margin:26px 0}
+    .dot{width:10px;height:10px;background:var(--accent);border-radius:50%;margin-top:6px}
+    .item h4{margin:0;font-size:14px}
+    .item p{margin:8px 0 0;color:var(--accent);opacity:0.9}
+
+    /* work grid */
+    .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:20px}
+    .project{background:transparent}
+    .thumb{width:100%;height:220px;overflow:hidden;border-radius:6px}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{font-size:12px;color:var(--accent);opacity:0.7;margin-top:8px}
+    .project h5{margin:6px 0 0;font-size:16px}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:320px 1fr;gap:36px;align-items:start}
+    .contact-card img{width:100%;border-radius:8px}
+    .contact-info p{margin:0 0 12px}
+
+    footer{padding:40px 0 120px}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr 300px}
+      .title{font-size:54px}
+      .avatar{width:240px;height:240px}
+    }
+    @media (max-width:720px){
+      .wrap{padding:24px}
+      .hero{grid-template-columns:1fr;gap:24px}
+      .portrait{order:-1}
+      .avatar{width:200px;height:200px;margin:0 auto}
+      .title{font-size:42px}
+      .work-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* subtle animations */
+    .reveal{opacity:0;transform:translateY(10px);transition:all 600ms cubic-bezier(.2,.9,.3,1)}
+    .reveal.in{opacity:1;transform:none}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">DRISS ENNAJY</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="intro">
+          <small class="reveal">Hello, I’m DRISS,</small>
+          <h1 class="title reveal">Developer<br/>full stack</h1>
+          <div class="sub reveal">based in Moroco.</div>
+          <a class="cta reveal" href="#contact">Resume</a>
+        </div>
+
+        <div class="portrait">
+          <div class="avatar reveal">
+            <!-- profile image included from the conversation files -->
+            <img src="12.jpg" alt="profile">
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <h2 class="big">about.</h2>
+        <div class="card reveal">
+          <p>I’m a Full Stack Developer passionate about building modern and scalable web
+applications. Skilled in front-end (HTML, CSS, JavaScript, React) and back-end
+(Node.js, Express, PHP, Laravel) development, with strong knowledge of SQL and
+NoSQL databases.  
+I love turning ideas into effective digital solutions.
+</p>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="item">
+            <div class="dot"></div>
+            <div>
+              <h4>2021–2022</h4>
+              <p>I obtained my baccalaureate degree in Physics Sciences.</p>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="dot"></div>
+            <div>
+              <h4>2022–2024</h4>
+              <p>
+I pursued my studies in English at Ibn Tofail University, Kenitra</p>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="dot"></div>
+            <div>
+              <h4>2025–Present</h4>
+              <p>I completed a specialized vocational training in Full Stack Web Development, focusing on both front-end and back-end technologies</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="work" class="section">
+        <h2 class="big">work.</h2>
+        <p class="reveal">Plateforme de vente en ligne développée avec React, Node.js et MongoDB. Gestion produits, paiement et tableau de bord admin.</p>
+
+        <div class="work-grid">
+          <article class="project reveal">
+            <div class="thumb"><img src="14.jpg" alt="project"></div>
+            <div class="meta">November 24, 2019</div>
+            <h5>Some Case Study</h5>
+            <p style="opacity:.85">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sed aliquam sollicitudin rhoncus morbi.</p>
+          </article>
+
+          <article class="project reveal">
+            <div class="thumb"><img src="15.jpg" alt="project"></div>
+            <div class="meta">November 24, 2019</div>
+            <h5>Some Case Study</h5>
+            <p style="opacity:.85">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sed aliquam sollicitudin rhoncus morbi.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h2 class="big">contact.</h2>
+        <div class="contact-grid">
+          <div class="contact-card reveal"><img src="16.png" alt="paper"></div>
+          <div class="contact-info reveal">
+            <p>Feel free to get in touch for collaborations, freelance projects, or job opportunities.</p>
+            <p style="font-weight:700">idrissnaji039@mail.com<br>instagram.com/driss001<br>linkdin.com/fawziuiux</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p style="opacity:.6">© "Driss Ennajy" — Template generated</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+   
+    function reveal(){
+      const els = document.querySelectorAll('.reveal');
+      const h = window.innerHeight;
+      for(const el of els){
+        const r = el.getBoundingClientRect();
+        if(r.top < h - 60){el.classList.add('in')}
+      }
+    }
+    window.addEventListener('scroll', reveal);
+    window.addEventListener('load', ()=>{reveal()});
+
+    // smooth scroll for nav
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
